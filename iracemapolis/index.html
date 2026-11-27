@@ -65,6 +65,14 @@
       font-style: normal;
       font-display: swap;
     }
+    @font-face {
+      font-family: "Manrope Fallback";
+      src: local("Arial");
+      size-adjust: 105%;
+      ascent-override: 101%;
+      descent-override: 28%;
+      line-gap-override: 0%;
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -84,8 +92,8 @@
       --card-border:#595852;
     }
     *,*::before,*::after{box-sizing:border-box}
-    html,body{margin:0!important;padding:0!important;font:16px/1.55 'Manrope',Arial,sans-serif;color:var(--ink);overflow-x:hidden;background:#fff}
-    h1,h2,h3,h4,b,strong{font-family:'Manrope',Arial,sans-serif}
+    html,body{margin:0!important;padding:0!important;font:16px/1.55 'Manrope','Manrope Fallback',Arial,sans-serif;color:var(--ink);overflow-x:hidden;background:#fff}
+    h1,h2,h3,h4,b,strong{font-family:'Manrope','Manrope Fallback',Arial,sans-serif}
     a{text-decoration:none;color:inherit}
     img{max-width:100%;height:auto;display:block}
 
@@ -117,8 +125,8 @@
     .rb-hero-copy>p{max-width:570px;margin:22px 0 28px;font-size:clamp(1.05rem,2vw,1.28rem);color:#ffffffe0}
     .rb-hero-product{position:relative;display:flex;justify-content:center;align-items:center;min-height:405px}
     .rb-hero-product:before{content:"";position:absolute;right:14%;bottom:9%;left:14%;height:20%;border-radius:50%;background:#0006;filter:blur(28px)}
-    .rb-product-wrap{position:relative;display:inline-block;max-width:100%}
-    .rb-product-wrap img{position:relative;width:min(550px,100%);height:auto;aspect-ratio:950/514;max-height:415px;object-fit:contain;filter:drop-shadow(0 20px 18px #0004);display:block}
+    .rb-product-wrap{position:relative;display:block;width:min(550px,100%);max-width:100%}
+    .rb-product-wrap img{position:relative;width:100%;height:auto;aspect-ratio:950/514;max-height:415px;object-fit:contain;filter:drop-shadow(0 20px 18px #0004);display:block}
     .rb-badge{position:absolute;top:6%;right:8%;z-index:2;width:108px;height:108px;padding:8px;display:grid;place-content:center;border:4px solid #011f641f;border-radius:50%;background:#fff;box-shadow:0 14px 30px #0003;color:#265bd5;font:800 .82rem/1.08 'Manrope',Arial,sans-serif;text-align:center}
     .rb-badge b{color:var(--yellow)!important;font-size:.92rem;font-weight:900}
 
