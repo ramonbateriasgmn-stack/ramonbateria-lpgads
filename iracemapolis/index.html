@@ -199,11 +199,8 @@
     .rb-brand .rb-link{margin-top:auto;padding-top:6px;color:#fae29c;font:700 .98rem 'Manrope',Arial,sans-serif;display:inline-flex;align-items:center;gap:4px;transition:color .2s ease}
     .rb-brand .rb-link:hover{color:#ffffff}
 
-    /* Lenis Smooth Scroll */
-    html.lenis,html.lenis body{height:auto}
-    .lenis.lenis-smooth{scroll-behavior:auto!important}
-    .lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
-    .lenis.lenis-stopped{overflow:hidden}
+    /* Smooth Scroll nativo */
+    html{scroll-behavior:smooth}
 
     /* Etapas */
     .rb-steps{background:var(--card-bg);color:#fff}
@@ -905,8 +902,7 @@
 
   
 
-  <!-- Scripts Otimizados: Hospedagem Local de Lenis, GSAP e ScrollTrigger (defer) -->
-  <script src="assets/js/lenis.min.js" defer></script>
+  <!-- Scripts Otimizados: Hospedagem Local de GSAP e ScrollTrigger (defer) -->
   <script src="assets/js/gsap.min.js" defer></script>
   <script src="assets/js/ScrollTrigger.min.js" defer></script>
   
@@ -954,36 +950,10 @@
         return; // Mantém tudo estático e 100% visível
       }
 
+      var effectsStarted = false;
       function startEffects() {
-        var isMobileOrTouch = (window.innerWidth <= 768) || ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
-
-        // Lenis Smooth Scroll (Desktop apenas)
-        if (typeof Lenis !== 'undefined' && !isMobileOrTouch) {
-          try {
-            var lenis = new Lenis({
-              duration: 0.85,
-              easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
-              smoothWheel: true,
-              touchMultiplier: 1.0
-            });
-
-            if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-              lenis.on('scroll', ScrollTrigger.update);
-              gsap.ticker.add(function (time) {
-                lenis.raf(time * 1000);
-              });
-              gsap.ticker.lagSmoothing(0);
-            } else {
-              function raf(time) {
-                lenis.raf(time);
-                requestAnimationFrame(raf);
-              }
-              requestAnimationFrame(raf);
-            }
-          } catch (e) {
-            console.warn('Lenis init bypassed:', e);
-          }
-        }
+        if (effectsStarted) return;
+        effectsStarted = true;
 
         // GSAP ScrollTrigger com resiliência total
         if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
@@ -1063,12 +1033,10 @@
         }, { once: true });
       }
 
-      // Iniciar efeitos somente depois do conteúdo essencial estar pronto
-      if (document.readyState === 'complete') {
-        startEffects();
-      } else {
-        window.addEventListener('load', startEffects, { once: true });
-      }
+      // Iniciar efeitos somente na primeira rolagem para zero reflow/bloqueio no carregamento inicial
+      ['scroll', 'wheel', 'touchmove'].forEach(function (evt) {
+        window.addEventListener(evt, startEffects, { once: true, passive: true });
+      });
     })();
   </script>
 </body>
