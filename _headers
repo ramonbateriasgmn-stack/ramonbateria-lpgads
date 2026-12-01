@@ -7,6 +7,15 @@
 /iracemapolis/assets/js/*
   Cache-Control: public, max-age=31536000, immutable
 
+/limeira/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/limeira/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/limeira/assets/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
