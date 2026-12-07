@@ -128,6 +128,7 @@
     .rb-hero{position:relative;padding:clamp(54px,7vw,88px) 0 clamp(76px,8vw,106px);background:radial-gradient(circle at 78% 10%,#3470d959,transparent 38%),linear-gradient(135deg,var(--deep),var(--blue));color:#fff}
     .rb-hero:after{content:"";position:absolute;right:0;bottom:-1px;left:0;height:62px;background:#fff;clip-path:polygon(0 82%,48% 100%,100% 0,100% 100%,0 100%)}
     .rb-hero-grid{display:grid;grid-template-columns:.95fr 1.05fr;align-items:center;gap:38px}
+    .rb-hero-grid>*,.rb-local-grid>*,.rb-sixty-card>*,.rb-faq-grid>*,.rb-final-grid>*,.rb-footer-grid>*{min-width:0;max-width:100%}
     .rb-eyebrow{margin:0 0 12px;color:var(--yellow)!important;font:800 .83rem 'Manrope',Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
     .rb-hero h1{max-width:680px;margin:0;font:800 clamp(2.1rem,3.15vw,3.1rem)/1.03 'Manrope',Arial,sans-serif;letter-spacing:-.055em}
     .rb-hero-copy>p{max-width:570px;margin:22px 0 28px;font-size:clamp(1.05rem,2vw,1.28rem);color:#ffffffe0}
@@ -322,11 +323,12 @@
       .rb-ribbon{min-height:42px;padding:8px 12px;font-size:.92rem;gap:6px;flex-wrap:nowrap}
       .rb-hero{padding:40px 0 38px}
       .rb-hero-grid{gap:24px;text-align:center}
-      .rb-eyebrow{font-size:clamp(.65rem, 2.6vw, .78rem);letter-spacing:.05em;margin:0 0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-      .rb-hero h1{font-size:clamp(2rem,7vw,2.2rem)}
-      .rb-hero-copy>p{margin:17px 0 21px;text-align:left;font-size:1rem}
-      .rb-button{width:100%;font-size:.98rem;padding:13px 16px;white-space:nowrap}
-      .rb-hero-product{width:min(345px,94%);min-height:310px;margin:auto}
+      .rb-eyebrow{font-size:clamp(.65rem, 3vw, .78rem);letter-spacing:.05em;margin:0 0 10px;white-space:normal}
+      .rb-hero h1{font-size:clamp(1.65rem,6.8vw,2.2rem);overflow-wrap:break-word}
+      .rb-hero-copy>p{margin:17px 0 21px;text-align:left;font-size:clamp(.94rem,3.8vw,1rem)}
+      .rb-button{width:100%;font-size:clamp(.88rem,3.8vw,.98rem);padding:13px 14px;white-space:normal;text-align:center}
+      .rb-hero-product{width:100%;max-width:345px;min-height:auto;margin:auto}
+      .rb-product-wrap{width:100%;max-width:345px;margin:auto}
       .rb-hero-product img{max-height:305px}
       .rb-badge{width:82px;height:82px;border-width:3px;font-size:.62rem;padding:6px;color:#265bd5}
       .rb-badge b{font-size:.72rem;color:var(--yellow)!important}
