@@ -311,13 +311,13 @@
       /* Barra Flutuante Mobile com Fade-in-up aos 3 segundos */
       .rb-mobile-bar{position:fixed;bottom:0;left:0;right:0;z-index:9999;display:flex;width:100%;box-shadow:0 -4px 18px rgba(0,0,0,.28);opacity:0;transform:translateY(100%);transition:opacity .5s ease,transform .5s cubic-bezier(0.16,1,0.3,1);pointer-events:none}
       .rb-mobile-bar.active{opacity:1;transform:translateY(0);pointer-events:auto}
-      .rb-mobile-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 8px;color:#fff;text-decoration:none;min-height:58px}
+      .rb-mobile-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 6px;color:#fff;text-decoration:none;min-height:58px}
       .rb-mobile-call{background:#0037a5}
       .rb-mobile-wpp{background:#009e17}
-      .rb-mobile-icon{width:26px;height:26px;flex-shrink:0;fill:#fff}
+      .rb-mobile-icon{width:22px;height:22px;flex-shrink:0;fill:#fff}
       .rb-mobile-btn-text{display:flex;flex-direction:column;line-height:1.2;text-align:left}
-      .rb-btn-sub{font-size:.72rem;font-weight:500;color:#ffffffe6}
-      .rb-btn-main{font-size:.95rem;font-weight:800;color:#fff;letter-spacing:-.01em}
+      .rb-btn-sub{font-size:clamp(.65rem,2.8vw,.74rem);font-weight:500;color:#ffffffe6;white-space:nowrap}
+      .rb-btn-main{font-size:clamp(.78rem,3.3vw,.92rem);font-weight:800;color:#fff;letter-spacing:-.01em;white-space:nowrap}
 
       .rb-wrap{width:min(100% - 28px,1160px)}
       .rb-ribbon{min-height:42px;padding:8px 12px;font-size:.92rem;gap:6px;flex-wrap:nowrap}
@@ -898,8 +898,8 @@
     <a href="tel:+5519995897219" class="rb-mobile-btn rb-mobile-call">
       <svg aria-hidden="true" class="rb-mobile-icon" viewBox="0 0 320 512" xmlns="http://www.w3.org/2000/svg"><path d="M272 0H48C21.5 0 0 21.5 0 48v416c0 26.5 21.5 48 48 48h224c26.5 0 48-21.5 48-48V48c0-26.5-21.5-48-48-48zM160 480c-17.7 0-32-14.3-32-32s14.3-32 32-32 32 14.3 32 32-14.3 32-32 32zm112-108c0 6.6-5.4 12-12 12H60c-6.6 0-12-5.4-12-12V60c0-6.6 5.4-12 12-12h200c6.6 0 12 5.4 12 12v312z"></path></svg>
       <div class="rb-mobile-btn-text">
-        <span class="rb-btn-sub">Disk Bateria</span>
-        <span class="rb-btn-main">Ligar Agora</span>
+        <span class="rb-btn-sub">Falar por Telefone</span>
+        <span class="rb-btn-main">(19) 99589-7219</span>
       </div>
     </a>
     <a href="https://api.whatsapp.com/send?phone=5519995897219&text=Encontrei%20voc%C3%AAs%20no%20Google%2C%20preciso%20de%20uma%20bateria%20no%20bairro%3A%20" target="_blank" rel="noopener" class="rb-mobile-btn rb-mobile-wpp">
